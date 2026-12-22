@@ -1,0 +1,12 @@
+{
+  "en": {
+    "title": "Yonathan Calderón | Software Developer & AI Engineer",
+    "description": "Software Developer with 4+ years of experience building web applications, backend systems and enterprise software. Focused on full-stack engineering and AI-powered applications.",
+    "locale": "en_US"
+  },
+  "es": {
+    "title": "Yonathan Calderón | Desarrollador de Software e Ingeniero de IA",
+    "description": "Desarrollador de software con más de 4 años de experiencia en aplicaciones web, sistemas backend y software empresarial. Enfocado en ingeniería full-stack y aplicaciones con IA.",
+    "locale": "es_AR"
+  }
+}

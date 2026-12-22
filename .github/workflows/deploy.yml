@@ -1,0 +1,62 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Works for both <user>.github.io repositories (base path "") and project
+      # repositories (base path "/<repo>").
+      # Using a custom domain? Set the repository variables SITE_URL (e.g. https://calderon.dev)
+      # and BASE_PATH (leave it empty or set a single space-free value such as "-" meaning root;
+      # see README) in Settings -> Secrets and variables -> Actions -> Variables.
+      - name: Compute site URL and base path
+        env:
+          SITE_URL_OVERRIDE: ${{ vars.SITE_URL }}
+          BASE_PATH_OVERRIDE: ${{ vars.BASE_PATH }}
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          if [ "$REPO" = "$OWNER.github.io" ]; then BASE=""; else BASE="/$REPO"; fi
+          if [ -n "$BASE_PATH_OVERRIDE" ]; then
+            if [ "$BASE_PATH_OVERRIDE" = "-" ]; then BASE=""; else BASE="$BASE_PATH_OVERRIDE"; fi
+          fi
+          echo "NEXT_PUBLIC_BASE_PATH=$BASE" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SITE_URL=${SITE_URL_OVERRIDE:-https://$OWNER.github.io}" >> "$GITHUB_ENV"
+
+      # Uses the lockfile when it exists (commit package-lock.json after your first `npm install`).
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
