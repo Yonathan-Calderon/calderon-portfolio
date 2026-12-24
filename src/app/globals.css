@@ -47,6 +47,16 @@
 }
 
 @layer components {
+  .pop-in {
+    animation: pop-in 0.18s ease-out;
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
   /* Fades the hero network where the text is. */
   .hero-network {
     opacity: 0.45;

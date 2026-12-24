@@ -1,7 +1,16 @@
 import type { StackGroup, Lang } from '@/types';
 import { dictionaries } from '@/i18n';
+import { TechnologyChip } from './TechnologyExplorer';
 
-export function TechnologyGroup({ group, lang }: { group: StackGroup; lang: Lang }) {
+interface Props {
+  group: StackGroup;
+  lang: Lang;
+  selected: string | null;
+  connected: Set<string>;
+  onSelect: (name: string | null) => void;
+}
+
+export function TechnologyGroup({ group, lang, selected, connected, onSelect }: Props) {
   const t = dictionaries[lang];
   const copy = t.stack.groups[group.id];
   const note = 'note' in copy ? copy.note : undefined;
@@ -14,9 +23,14 @@ export function TechnologyGroup({ group, lang }: { group: StackGroup; lang: Lang
       </div>
       <ul className="flex flex-wrap content-start gap-2" aria-label={copy.title}>
         {group.items.map((item) => (
-          <li key={item} className="rounded-md border border-line bg-white px-3 py-1.5 text-[0.95rem]">
-            {item}
-          </li>
+          <TechnologyChip
+            key={item}
+            name={item}
+            lang={lang}
+            open={selected === item}
+            highlighted={connected.has(item)}
+            onSelect={onSelect}
+          />
         ))}
       </ul>
     </div>

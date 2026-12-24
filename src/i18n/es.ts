@@ -109,6 +109,8 @@ export const es: Dictionary = {
   stack: {
     heading: 'Stack técnico',
     intro: 'Las herramientas que uso para construir y entregar software, agrupadas por área.',
+    hint: 'Elegí una tecnología con punto para ver dónde la usé.',
+    usedIn: 'Usada en',
     groups: {
       frontend: { title: 'Frontend' },
       backend: { title: 'Backend' },

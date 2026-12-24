@@ -107,6 +107,8 @@ export const en = {
   stack: {
     heading: 'Technical Stack',
     intro: 'The tools I use to build and ship software, grouped by area.',
+    hint: 'Select a technology with a dot to see where I used it.',
+    usedIn: 'Used in',
     groups: {
       frontend: { title: 'Frontend' },
       backend: { title: 'Backend' },
