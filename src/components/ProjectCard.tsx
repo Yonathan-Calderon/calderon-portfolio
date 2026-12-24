@@ -11,7 +11,14 @@ export function ProjectCard({ project, lang }: { project: Project; lang: Lang })
   const { image } = project;
 
   return (
-    <article className="relative flex w-full flex-col overflow-hidden rounded-md border border-line bg-white transition-colors focus-within:border-accent hover:border-ink">
+    <article
+      onPointerMove={(event) => {
+        const box = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty('--mx', `${event.clientX - box.left}px`);
+        event.currentTarget.style.setProperty('--my', `${event.clientY - box.top}px`);
+      }}
+      className="spotlight relative flex w-full flex-col overflow-hidden rounded-md border border-line bg-white transition-colors focus-within:border-accent hover:border-accent/50"
+    >
       {image ? (
         <img
           src={publicUrl(image.src)}

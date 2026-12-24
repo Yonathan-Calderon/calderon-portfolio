@@ -7,7 +7,7 @@ import { Section } from './Section';
 export function ContactSection({ lang }: { lang: Lang }) {
   const t = dictionaries[lang];
   const buttonClass =
-    'inline-flex items-center gap-2 rounded-md border border-ink px-5 py-2.5 font-medium transition-colors hover:bg-ink hover:text-paper';
+    'group inline-flex items-center gap-2 rounded-md border border-ink px-5 py-2.5 font-medium transition-colors hover:border-accent hover:bg-accent hover:text-paper';
 
   return (
     <Section id="contact" title={t.contact.heading}>
@@ -21,11 +21,11 @@ export function ContactSection({ lang }: { lang: Lang }) {
       <div className="mt-3 flex flex-wrap gap-3">
         <a href={publicUrl(site.cv.en.path)} download className={buttonClass} hrefLang="en">
           {t.contact.cvEn}
-          <span className="text-sm text-muted">{t.contact.cvFormat}</span>
+          <span className="text-sm text-muted group-hover:text-paper">{t.contact.cvFormat}</span>
         </a>
         <a href={publicUrl(site.cv.es.path)} download className={buttonClass} hrefLang="es">
           {t.contact.cvEs}
-          <span className="text-sm text-muted">{t.contact.cvFormat}</span>
+          <span className="text-sm text-muted group-hover:text-paper">{t.contact.cvFormat}</span>
         </a>
       </div>
     </Section>

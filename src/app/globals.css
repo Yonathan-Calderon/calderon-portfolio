@@ -45,3 +45,37 @@
     }
   }
 }
+
+@layer components {
+  /* Fades the hero network where the text is. */
+  .hero-network {
+    opacity: 0.45;
+    mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
+  }
+  @media (min-width: 64rem) {
+    .hero-network {
+      opacity: 1;
+      mask-image: linear-gradient(to right, transparent 30%, black 85%);
+    }
+  }
+
+  /* Soft light that follows the cursor over a project card. */
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent 70%
+    );
+  }
+  @media (hover: hover) {
+    .spotlight:hover::after {
+      opacity: 1;
+    }
+  }
+}

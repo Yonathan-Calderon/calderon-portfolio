@@ -6,13 +6,15 @@ import { href } from '@/lib/routes';
 import { dictionaries } from '@/i18n';
 import { Container } from './Container';
 import { ExternalLink } from './ExternalLink';
+import { NodeNetwork } from './NodeNetwork';
 
 export function Hero({ lang }: { lang: Lang }) {
   const t = dictionaries[lang];
   const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="home" aria-labelledby="home-title" className="pb-20 pt-16 sm:pb-28 sm:pt-24">
+    <section id="home" aria-labelledby="home-title" className="relative isolate pb-20 pt-16 sm:pb-28 sm:pt-24">
+      <NodeNetwork className="hero-network absolute inset-x-0 top-0 -z-10 h-[36rem] w-full" />
       <Container>
         <p className="text-lg leading-snug">
           <span className="block font-semibold">{site.person}</span>
