@@ -7,7 +7,7 @@ export function ContactLinks({ lang }: { lang: Lang }) {
   const t = dictionaries[lang];
   const rows = [
     { label: t.contact.email, text: site.email, href: `mailto:${site.email}`, external: false },
-    { label: t.contact.linkedin, text: 'linkedin.com/in/calderondev', href: site.links.linkedin, external: true },
+    { label: t.contact.linkedin, text: 'linkedin.com/in/yonathanecalderon', href: site.links.linkedin, external: true },
     { label: t.contact.github, text: 'github.com/Yonathan-Calderon', href: site.links.github, external: true },
   ];
   const linkClass =

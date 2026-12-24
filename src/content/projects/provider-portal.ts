@@ -13,7 +13,21 @@ export const providerPortal: Project = {
     en: "A web platform that modernizes the digital experience of healthcare providers, serving approximately 100,000 users.",
     es: "Una plataforma web que moderniza la experiencia digital de los prestadores de salud, con una base aproximada de 100.000 usuarios.",
   },
-  technologies: ['React', 'TypeScript', 'Node.js', 'Express'],
+  technologies: [
+    'React',
+    'TypeScript',
+    'Node.js',
+    'Express',
+    'JavaScript',
+    'Next.js',
+    'Tailwind CSS',
+    'REST APIs',
+    'SQL Server',
+    'Docker',
+    'Kubernetes',
+    'Git',
+    'CI/CD',
+  ],
   links: {},
   details: {
     overview: {

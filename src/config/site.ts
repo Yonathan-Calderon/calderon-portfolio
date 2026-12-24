@@ -7,7 +7,7 @@ export const site = {
   email: 'yonathanecalderon@gmail.com',
   links: {
     github: 'https://github.com/Yonathan-Calderon',
-    linkedin: 'https://linkedin.com/in/calderondev/',
+    linkedin: 'https://linkedin.com/in/yonathanecalderon/',
   },
   /**
    * CV files. Paths are relative to the /public folder.

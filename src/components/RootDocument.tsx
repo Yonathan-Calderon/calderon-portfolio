@@ -18,7 +18,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
     name: 'Yonathan Calderón',
     jobTitle: JOB_TITLE[lang],
     url: absoluteUrl(href(lang)),
-    sameAs: ['https://github.com/Yonathan-Calderon', 'https://linkedin.com/in/calderondev/'],
+    sameAs: ['https://github.com/Yonathan-Calderon', 'https://linkedin.com/in/yonathanecalderon/'],
   };
   return (
     <html lang={lang}>
