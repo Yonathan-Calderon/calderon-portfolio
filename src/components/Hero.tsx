@@ -1,6 +1,6 @@
 import type { Lang } from '@/types';
 import { site } from '@/config/site';
-import { projects } from '@/content/projects';
+// import { projects } from '@/content/projects'; // Featured projects are temporarily hidden.
 import Link from 'next/link';
 import { href } from '@/lib/routes';
 import { dictionaries } from '@/i18n';
@@ -10,7 +10,7 @@ import { NodeNetwork } from './NodeNetwork';
 
 export function Hero({ lang }: { lang: Lang }) {
   const t = dictionaries[lang];
-  const featured = projects.filter((p) => p.featured);
+  // const featured = projects.filter((p) => p.featured);
 
   return (
     <section id="home" aria-labelledby="home-title" className="relative isolate pb-20 pt-16 sm:pb-28 sm:pt-24">
@@ -63,6 +63,7 @@ export function Hero({ lang }: { lang: Lang }) {
           ))}
         </dl>
 
+        {/* Featured projects are temporarily hidden; restore this block when ready.
         {featured.length > 0 ? (
           <div className="mt-16">
             <h2 className="text-sm font-medium text-muted">{t.hero.featured}</h2>
@@ -84,6 +85,7 @@ export function Hero({ lang }: { lang: Lang }) {
             </ul>
           </div>
         ) : null}
+        */}
       </Container>
     </section>
   );
