@@ -9,7 +9,7 @@ import type { Project } from '@/types';
  */
 export const projectTemplate: Project = {
   slug: 'project-slug',
-  name: 'Project name',
+  name: { en: 'Project name', es: 'Nombre del proyecto' },
   category: 'full-stack', // 'full-stack' | 'ai' | 'backend' | 'infra'
   featured: false,
   description: {

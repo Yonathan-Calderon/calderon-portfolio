@@ -32,8 +32,7 @@ export interface ProjectDetails {
 export interface Project {
   /** URL-safe identifier. Used in /projects/<slug>/. Never change it once published. */
   slug: string;
-  /** Project names are not translated. */
-  name: string;
+  name: Localized<string>;
   category: ProjectCategory;
   /** Featured projects are also listed in the home hero. */
   featured?: boolean;

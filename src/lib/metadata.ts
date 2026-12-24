@@ -8,7 +8,7 @@ import type { Lang } from '@/types';
 /** Language-aware SEO metadata for the home page or a project page. */
 export function pageMetadata(lang: Lang, slug?: string): Metadata {
   const project = slug ? projects.find((p) => p.slug === slug) : undefined;
-  const title = project ? `${project.name} | CALDERON` : seo[lang].title;
+  const title = project ? `${project.name[lang]} | CALDERON` : seo[lang].title;
   const description = project ? project.description[lang] : seo[lang].description;
   const url = absoluteUrl(href(lang, { slug }));
   const image = absoluteUrl('/og-image.png');

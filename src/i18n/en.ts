@@ -68,7 +68,7 @@ export const en = {
   },
   projects: {
     heading: 'Projects',
-    intro: 'Engineering work you can inspect: code, architecture and the decisions behind it.',
+    intro: 'Professional projects I have worked on. Their source code is private.',
     filterLabel: 'Filter projects by category',
     all: 'All',
     categories: {
@@ -84,6 +84,7 @@ export const en = {
     },
     status: { inProgress: 'In development' },
     code: 'Code',
+    privateCode: 'Private repository',
     demo: 'Live demo',
     details: 'Read details',
     opensInNewTab: '(opens in a new tab)',

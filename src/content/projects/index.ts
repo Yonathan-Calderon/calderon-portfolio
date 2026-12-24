@@ -1,14 +1,13 @@
 import type { Project } from '@/types';
-import { llmEvalHarness } from './llm-eval-harness';
-import { supportDocsRag } from './support-docs-rag';
-import { supportMcpServer } from './support-mcp-server';
-import { ticketTriageAgent } from './ticket-triage-agent';
+import { landingPages } from './landing-pages';
+import { providerExtranet } from './provider-extranet';
+import { providerPortal } from './provider-portal';
+import { quoteGenerator } from './quote-generator';
 
 /**
  * Central list of projects. This is the only file you edit to add a project.
  * See README.md ("Adding a project") and _template.ts for every supported field.
  *
- * Projects with `status: 'in-progress'` show an "In development" badge.
- * Remove that line (and replace `links.repo` with the real repository) when a project is done.
+ * Projects without `links.repo` show a disabled "Code" button.
  */
-export const projects: Project[] = [supportDocsRag, ticketTriageAgent, supportMcpServer, llmEvalHarness];
+export const projects: Project[] = [providerPortal, quoteGenerator, providerExtranet, landingPages];

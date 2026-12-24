@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { href } from '@/lib/routes';
 import { dictionaries } from '@/i18n';
 import type { Project, Lang } from '@/types';
+import { DisabledCodeButton } from './DisabledCodeButton';
 import { ExternalLink } from './ExternalLink';
 
 export function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
@@ -38,33 +39,35 @@ export function ProjectCard({ project, lang }: { project: Project; lang: Lang })
             href={href(lang, { slug: project.slug })}
             className="after:absolute after:inset-0 after:content-['']"
           >
-            {project.name}
+            {project.name[lang]}
           </Link>
         </h3>
         <p className="mt-2 text-muted">{project.description[lang]}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm" aria-label={t.projects.detail.technologies}>
-          {project.technologies.map((tech) => (
-            <li key={tech} className="rounded bg-paper px-2 py-0.5 text-ink">
-              {tech}
-            </li>
-          ))}
-        </ul>
-
-        {project.links.repo || project.links.demo ? (
-          <p className="relative z-10 mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
-            {project.links.repo ? (
-              <ExternalLink lang={lang} href={project.links.repo} className="text-accent underline underline-offset-4 hover:text-accent-strong">
-                {t.projects.code}
-              </ExternalLink>
-            ) : null}
-            {project.links.demo ? (
-              <ExternalLink lang={lang} href={project.links.demo} className="text-accent underline underline-offset-4 hover:text-accent-strong">
-                {t.projects.demo}
-              </ExternalLink>
-            ) : null}
-          </p>
+        {project.technologies.length > 0 ? (
+          <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm" aria-label={t.projects.detail.technologies}>
+            {project.technologies.map((tech) => (
+              <li key={tech} className="rounded bg-paper px-2 py-0.5 text-ink">
+                {tech}
+              </li>
+            ))}
+          </ul>
         ) : null}
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm font-medium">
+          {project.links.repo ? (
+            <ExternalLink lang={lang} href={project.links.repo} className="relative z-10 text-accent underline underline-offset-4 hover:text-accent-strong">
+              {t.projects.code}
+            </ExternalLink>
+          ) : (
+            <DisabledCodeButton lang={lang} />
+          )}
+          {project.links.demo ? (
+            <ExternalLink lang={lang} href={project.links.demo} className="relative z-10 text-accent underline underline-offset-4 hover:text-accent-strong">
+              {t.projects.demo}
+            </ExternalLink>
+          ) : null}
+        </div>
       </div>
     </article>
   );

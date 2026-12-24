@@ -71,7 +71,7 @@ export function Hero({ lang }: { lang: Lang }) {
                     href={href(lang, { slug: project.slug })}
                     className="grid gap-1 py-5 transition-colors hover:text-accent sm:grid-cols-12 sm:gap-6"
                   >
-                    <span className="text-xl font-semibold tracking-tight sm:col-span-4">{project.name}</span>
+                    <span className="text-xl font-semibold tracking-tight sm:col-span-4">{project.name[lang]}</span>
                     <span className="text-muted sm:col-span-5">{project.description[lang]}</span>
                     <span className="text-sm text-muted sm:col-span-3 sm:text-right">
                       {project.technologies.slice(0, 3).join(', ')}

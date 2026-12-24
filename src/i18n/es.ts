@@ -70,7 +70,7 @@ export const es: Dictionary = {
   },
   projects: {
     heading: 'Proyectos',
-    intro: 'Trabajo de ingeniería que se puede revisar: código, arquitectura y las decisiones detrás.',
+    intro: 'Proyectos profesionales en los que trabajé. Su código fuente es privado.',
     filterLabel: 'Filtrar proyectos por categoría',
     all: 'Todos',
     categories: {
@@ -86,6 +86,7 @@ export const es: Dictionary = {
     },
     status: { inProgress: 'En desarrollo' },
     code: 'Código',
+    privateCode: 'Repositorio privado',
     demo: 'Demo en vivo',
     details: 'Ver detalles',
     opensInNewTab: '(se abre en una pestaña nueva)',

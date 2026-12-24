@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/Container';
+import { DisabledCodeButton } from '@/components/DisabledCodeButton';
 import { ExternalLink } from '@/components/ExternalLink';
 import { BulletList, Prose, ProjectDetailSection } from '@/components/ProjectDetailSection';
 import { publicUrl } from '@/config/site';
@@ -34,37 +35,39 @@ export function ProjectView({ lang, slug }: { lang: Lang; slug: string }) {
             ) : null}
           </p>
           <h1 className="mt-2 text-[clamp(2.25rem,5.5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-            {project.name}
+            {project.name[lang]}
           </h1>
           <p className="mt-5 max-w-prose text-xl text-muted">{project.description[lang]}</p>
         </div>
         <div className="md:col-span-4 md:pt-8">
-          {project.links.repo || project.links.demo ? (
-            <ul className="flex flex-wrap gap-3 md:flex-col md:items-start" aria-label={labels.links}>
-              {project.links.repo ? (
-                <li>
-                  <ExternalLink
-                    lang={lang}
-                    href={project.links.repo}
-                    className="inline-block rounded-md bg-ink px-5 py-2.5 font-medium text-paper transition-colors hover:bg-accent"
-                  >
-                    {t.projects.code}
-                  </ExternalLink>
-                </li>
-              ) : null}
-              {project.links.demo ? (
-                <li>
-                  <ExternalLink
-                    lang={lang}
-                    href={project.links.demo}
-                    className="inline-block rounded-md border border-ink px-5 py-2.5 font-medium transition-colors hover:bg-ink hover:text-paper"
-                  >
-                    {t.projects.demo}
-                  </ExternalLink>
-                </li>
-              ) : null}
-            </ul>
-          ) : null}
+          <ul className="flex flex-wrap gap-3 md:flex-col md:items-start" aria-label={labels.links}>
+            {!project.links.repo ? (
+              <li>
+                <DisabledCodeButton lang={lang} />
+              </li>
+            ) : (
+              <li>
+                <ExternalLink
+                  lang={lang}
+                  href={project.links.repo}
+                  className="inline-block rounded-md bg-ink px-5 py-2.5 font-medium text-paper transition-colors hover:bg-accent"
+                >
+                  {t.projects.code}
+                </ExternalLink>
+              </li>
+            )}
+            {project.links.demo ? (
+              <li>
+                <ExternalLink
+                  lang={lang}
+                  href={project.links.demo}
+                  className="inline-block rounded-md border border-ink px-5 py-2.5 font-medium transition-colors hover:bg-ink hover:text-paper"
+                >
+                  {t.projects.demo}
+                </ExternalLink>
+              </li>
+            ) : null}
+          </ul>
         </div>
       </header>
 
@@ -84,15 +87,17 @@ export function ProjectView({ lang, slug }: { lang: Lang; slug: string }) {
       ) : null}
 
       <div className="mt-12">
-        <ProjectDetailSection title={labels.technologies}>
-          <ul className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <li key={tech} className="rounded-md border border-line bg-white px-3 py-1.5 text-[0.95rem]">
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </ProjectDetailSection>
+        {project.technologies.length > 0 ? (
+          <ProjectDetailSection title={labels.technologies}>
+            <ul className="flex flex-wrap gap-2">
+              {project.technologies.map((tech) => (
+                <li key={tech} className="rounded-md border border-line bg-white px-3 py-1.5 text-[0.95rem]">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </ProjectDetailSection>
+        ) : null}
 
         {details?.overview ? (
           <ProjectDetailSection title={labels.overview}>
